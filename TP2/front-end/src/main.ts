@@ -31,7 +31,7 @@ const map = L.map("map", {
   center: [47.0, -6.0],
   zoom: 6,
   minZoom: 5,
-  maxZoom: 11,
+  maxZoom: 19,
   zoomControl: false,
 });
 

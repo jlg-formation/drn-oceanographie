@@ -15,6 +15,7 @@ import io
 import sys
 import urllib.request
 import zipfile
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -25,13 +26,17 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 DATA_DIR = Path(__file__).parent / "data"
-NC_FILE = DATA_DIR / "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.nc"
+
+# Le SHOM ne conserve pas les anciens fichiers : on prend celui de J-7 jours.
+DECALAGE_JOURS = 7
+JOUR_DONNEES = date.today() - timedelta(days=DECALAGE_JOURS)
+NOM_BASE = f"HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_{JOUR_DONNEES:%Y%m%d}"
+NC_FILE = DATA_DIR / f"{NOM_BASE}.nc"
 
 # Archive d'origine sur le portail de téléchargement du SHOM (data.shom.fr).
 ZIP_URL = (
     "https://services.data.shom.fr/telechargement/oceano/"
-    "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.dl/file/"
-    "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.dl.zip"
+    f"{NOM_BASE}.dl/file/{NOM_BASE}.dl.zip"
 )
 
 

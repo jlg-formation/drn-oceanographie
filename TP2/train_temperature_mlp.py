@@ -26,12 +26,12 @@ import torch
 import xarray as xr
 from torch import nn
 
+from explore import NC_FILE
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-DATA_DIR = Path(__file__).parent / "data"
-NC_FILE = DATA_DIR / "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.nc"
 MODEL_DIR = Path(__file__).parent / "model"
 
 VARIABLE = "temperature"
