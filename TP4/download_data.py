@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import shapefile
 import shapely
+import truststore
 from PIL import Image
 from shapely.geometry import box, shape
 
@@ -50,6 +51,10 @@ from terre_mer import (
     ecrire_json,
     resolution_m,
 )
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 USER_AGENT = "drn-oceanographie-TP4/1.0 (formation SHOM, usage pedagogique)"
 SHP_DIR = RAW_DIR / "land-polygons-split-4326"
