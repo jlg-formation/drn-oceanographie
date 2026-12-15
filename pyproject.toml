@@ -17,6 +17,7 @@ dependencies = [
     "pyshp>=3.1.6",
     "shapely>=2.1.2",
     "torch>=2.14.0",
+    "truststore>=0.10.5",
     "xarray>=2026.2.0",
 ]
 
