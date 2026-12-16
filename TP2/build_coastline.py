@@ -12,13 +12,17 @@ Usage :
 from __future__ import annotations
 
 import json
-import ssl
 import sys
 import urllib.request
 from pathlib import Path
 
+import truststore
 from shapely.geometry import box, mapping, shape
 from shapely.ops import unary_union
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -69,11 +73,7 @@ def main() -> None:
     )
     print(f"Emprise : lon [{lon_min:.2f}, {lon_max:.2f}], lat [{lat_min:.2f}, {lat_max:.2f}]")
     print("Téléchargement de Natural Earth 1:10m land…")
-    # Les proxys d'entreprise émettent parfois des certificats sans « Authority Key
-    # Identifier » : Python 3.13+ les refuse par défaut (VERIFY_X509_STRICT).
-    contexte = ssl.create_default_context()
-    contexte.verify_flags &= ~ssl.VERIFY_X509_STRICT
-    with urllib.request.urlopen(SOURCE_URL, context=contexte) as resp:
+    with urllib.request.urlopen(SOURCE_URL, timeout=120) as resp:
         data = json.load(resp)
 
     morceaux = []

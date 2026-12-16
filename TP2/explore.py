@@ -52,7 +52,7 @@ def telecharger_donnees() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     print("Fichier NetCDF absent. Téléchargement depuis le SHOM :")
     print(f"  {ZIP_URL}")
-    with urllib.request.urlopen(ZIP_URL) as resp:
+    with urllib.request.urlopen(ZIP_URL, timeout=300) as resp:
         archive = io.BytesIO(resp.read())
     with zipfile.ZipFile(archive) as zf:
         membre = next(

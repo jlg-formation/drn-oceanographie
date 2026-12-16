@@ -38,8 +38,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import truststore
 import xarray as xr
 from torch import nn
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -73,7 +78,7 @@ def telecharger_donnees() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     print("Fichier NetCDF absent. Téléchargement depuis le SHOM :")
     print(f"  {ZIP_URL}")
-    with urllib.request.urlopen(ZIP_URL) as resp:
+    with urllib.request.urlopen(ZIP_URL, timeout=300) as resp:
         archive = io.BytesIO(resp.read())
     with zipfile.ZipFile(archive) as zf:
         membre = next(

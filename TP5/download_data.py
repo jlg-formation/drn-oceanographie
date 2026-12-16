@@ -26,6 +26,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+import truststore
+
 from maree import (
     ANNEE_DEBUT,
     ANNEE_FIN,
@@ -44,6 +46,10 @@ from maree import (
     ecrire_json,
     lire_json,
 )
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 ENTETES = {"User-Agent": "drn-oceanographie-TP5/1.0 (formation SHOM)"}
 

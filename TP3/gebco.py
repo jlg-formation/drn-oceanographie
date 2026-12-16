@@ -18,7 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+import truststore
 import xarray as xr
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -72,7 +77,7 @@ def telecharger_donnees() -> Path:
         print("Archive GEBCO absente. Téléchargement :")
         print(f"  {ZIP_URL}")
         try:
-            with urllib.request.urlopen(ZIP_URL) as resp:
+            with urllib.request.urlopen(ZIP_URL, timeout=300) as resp:
                 ZIP_FILE.write_bytes(resp.read())
         except OSError as exc:
             raise SystemExit(

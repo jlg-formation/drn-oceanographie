@@ -2,6 +2,11 @@
 uv = "0.12.16"
 bun = "1.4.2"
 
+[env]
+# uv et bun utilisent le magasin de certificats Windows/macOS (utile derrière un proxy d'entreprise).
+UV_SYSTEM_CERTS = "1"
+NODE_USE_SYSTEM_CA = "1"
+
 [tasks.prepare]
 description = "Reconstruit l'environnement après un `git clean` : .venv (Python) et node_modules (front-end)"
 run = [

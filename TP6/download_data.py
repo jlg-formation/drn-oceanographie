@@ -23,6 +23,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import truststore
 import xarray as xr
 
 from terrain import (
@@ -37,6 +38,10 @@ from terrain import (
     ecrire_json,
     lire_json,
 )
+
+# Les proxys d'entreprise utilisent une autorité racine présente dans le magasin
+# Windows/macOS mais absente du bundle Python : on fait confiance au magasin système.
+truststore.inject_into_ssl()
 
 
 def sha256(chemin: Path) -> str:
