@@ -222,7 +222,7 @@ des possibles. C'est la limite classique du VAE.
 | Paramètre | Défaut | Option |
 |---|---|---|
 | Dimension latente | 32 | `--latent` |
-| Époques | 300 | `--epochs` |
+| Époques | 50 | `--epochs` |
 | Batch | 64 | `--batch-size` |
 | Taux d'apprentissage G / D | 2e-4 / 2e-4 | `--lr-g`, `--lr-d` |
 | Paramètres d'Adam | β1 = 0,5, β2 = 0,999 | `--beta1`, `--beta2` |

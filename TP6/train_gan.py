@@ -25,7 +25,7 @@ au fil des époques, F15).
 
 Usage :
     uv run python TP6/train_gan.py
-    uv run python TP6/train_gan.py --latent 16 --epochs 300 --lr-g 1e-4
+    uv run python TP6/train_gan.py --latent 16 --epochs 50 --lr-g 1e-4
     uv run python TP6/train_gan.py --sans-spectrale     # DCGAN classique, plus instable
     uv run python TP6/train_gan.py --rapide --cpu       # configuration compacte CPU (NF02, NF03)
 """
@@ -124,7 +124,7 @@ def tracer_evolution(epoques: list[int], cartes: np.ndarray, chemin: Path, max_l
 def parser_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--latent", type=int, default=32, help="dimension de l'espace latent")
-    parser.add_argument("--epochs", type=int, default=300, help="nombre d'époques")
+    parser.add_argument("--epochs", type=int, default=50, help="nombre d'époques")
     parser.add_argument("--batch-size", type=int, default=64, help="taille des mini-batches")
     parser.add_argument("--lr-g", type=float, default=2e-4, help="taux d'apprentissage du générateur (Adam)")
     parser.add_argument("--lr-d", type=float, default=2e-4, help="taux d'apprentissage du discriminateur (Adam)")
