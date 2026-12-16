@@ -34,6 +34,7 @@ import math
 import sys
 import urllib.request
 import zipfile
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -52,14 +53,18 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # Le fichier NetCDF reste dans TP2/data ; seul TP2b contient le code de ce TP.
 DATA_DIR = Path(__file__).parent.parent / "TP2" / "data"
-NC_FILE = DATA_DIR / "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.nc"
 MODEL_DIR = Path(__file__).parent / "model"
+
+# Même décalage que TP2/explore.py : le SHOM ne conserve pas les anciens fichiers.
+DECALAGE_JOURS = 7
+JOUR_DONNEES = date.today() - timedelta(days=DECALAGE_JOURS)
+NOM_BASE = f"HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_{JOUR_DONNEES:%Y%m%d}"
+NC_FILE = DATA_DIR / f"{NOM_BASE}.nc"
 
 # Archive d'origine sur le portail de téléchargement du SHOM (data.shom.fr).
 ZIP_URL = (
     "https://services.data.shom.fr/telechargement/oceano/"
-    "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.dl/file/"
-    "HYDRODYN-SURF_HYCOM3D-SURF_R1000_MANGASC_20260911.dl.zip"
+    f"{NOM_BASE}.dl/file/{NOM_BASE}.dl.zip"
 )
 
 VARIABLE = "temperature"

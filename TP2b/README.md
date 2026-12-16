@@ -12,6 +12,10 @@ chapitre 6 (VAE/GAN).
 > Le fichier NetCDF de données **reste dans `TP2/data/`** ; `TP2b/` ne contient
 > que le code de ce TP. Le script le **télécharge automatiquement** s'il manque,
 > donc ce TP est autonome (inutile d'avoir lancé le TP2 avant).
+>
+> Comme le TP2, le fichier est **glissant** : le script prend celui de **J-7 jours**
+> (`DECALAGE_JOURS = 7`, comme dans `TP2/explore.py`). Les deux TP travaillent donc
+> sur la même journée de données.
 
 ---
 
